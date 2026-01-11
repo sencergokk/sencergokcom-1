@@ -118,6 +118,34 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  }
+  
+  /* Geist Mono for monospace elements */
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-geist-mono), 'Courier New', monospace;
+  }
+  
+  /* Typography utilities for Geist Mono */
+  .font-mono {
+    font-family: var(--font-geist-mono), 'Courier New', monospace;
+  }
+  
+  /* Monospace styling for labels, subtitles, numbers */
+  .mono-label {
+    font-family: var(--font-geist-mono), 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  
+  .mono-number {
+    font-family: var(--font-geist-mono), 'Courier New', monospace;
+    font-variant-numeric: tabular-nums;
   }
   
   /* Clickable elements should have pointer cursor */

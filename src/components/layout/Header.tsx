@@ -112,20 +112,20 @@ export default function Header() {
             whileTap={{ scale: 0.95 }}
           >
             <Link href="/" className="flex items-center space-x-2">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-300">
+              <span className="font-sans tracking-tight">
                 Sencer Gök
               </span>
             </Link>
           </motion.div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-6">
+          <nav className="hidden md:flex items-center space-x-8">
             {menuItems.map((item, index) => (
               <motion.a
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleNavClick(item.href, e)}
-                className="text-sm text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer"
+                className="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer relative group"
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 initial={{ opacity: 0, y: -10 }}
@@ -133,6 +133,7 @@ export default function Header() {
                 transition={{ duration: 0.2, delay: index * 0.05 }}
               >
                 {item.label}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 dark:bg-white transition-all duration-300 group-hover:w-full" />
               </motion.a>
             ))}
             
@@ -254,19 +255,19 @@ export default function Header() {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <nav className="px-4 py-6 space-y-4">
+            <nav className="px-4 py-6 space-y-3">
               {menuItems.map((item, index) => (
                 <motion.a
                   key={item.href}
                   href={item.href}
                   onClick={(e) => handleNavClick(item.href, e)}
-                  className="block text-base text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors py-2 cursor-pointer"
+                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors py-2 cursor-pointer"
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.3, delay: index * 0.1 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <span className="text-lg">{item.label}</span>
+                  {item.label}
                 </motion.a>
               ))}
             </nav>

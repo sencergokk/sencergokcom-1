@@ -92,42 +92,43 @@ export default function Footer() {
         >
           {/* About Section */}
           <motion.div variants={itemVariants} className="lg:col-span-1">
-            <div className="mb-6">
+            <div className="mb-8">
               <motion.h3 
-                className="text-xl font-semibold mb-2"
+                className="text-xl font-bold mb-3 tracking-tight"
                 whileHover={{ scale: 1.02 }}
               >
                 Sencer Gök
               </motion.h3>
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
+              <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
                 Frontend ve mobil uygulama geliştirici. Basit, hızlı ve kullanıcı odaklı ürünler.
               </p>
             </div>
             
             {/* Fun Stats */}
-            <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="text-center p-2 bg-gray-800 dark:bg-gray-900 rounded-lg">
-                <div className="text-blue-400 font-bold">1000+</div>
-                <div className="text-gray-500 dark:text-gray-600">☕ Kahve</div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="text-center p-4 border border-gray-200 dark:border-gray-800 rounded-lg bg-white dark:bg-gray-900">
+                <div className="mono-number text-2xl font-bold text-gray-900 dark:text-white mb-1">1000+</div>
+                <div className="mono-label text-gray-500 dark:text-gray-400">KAHVE</div>
               </div>
-              <div className="text-center p-2 bg-gray-800 dark:bg-gray-900 rounded-lg">
-                <div className="text-purple-400 font-bold">7+</div>
-                <div className="text-gray-500 dark:text-gray-600">📱 Uygulama</div>
+              <div className="text-center p-4 border border-gray-200 dark:border-gray-800 rounded-lg bg-white dark:bg-gray-900">
+                <div className="mono-number text-2xl font-bold text-gray-900 dark:text-white mb-1">7+</div>
+                <div className="mono-label text-gray-500 dark:text-gray-400">UYGULAMA</div>
               </div>
-              <div className="text-center p-2 bg-gray-800 dark:bg-gray-900 rounded-lg">
-                <div className="text-green-400 font-bold">10K+</div>
-                <div className="text-gray-500 dark:text-gray-600">😊 Kullanıcı</div>
+              <div className="text-center p-4 border border-gray-200 dark:border-gray-800 rounded-lg bg-white dark:bg-gray-900">
+                <div className="mono-number text-2xl font-bold text-gray-900 dark:text-white mb-1">10K+</div>
+                <div className="mono-label text-gray-500 dark:text-gray-400">KULLANICI</div>
               </div>
-              <div className="text-center p-2 bg-gray-800 dark:bg-gray-900 rounded-lg">
-                <div className="text-yellow-400 font-bold">∞</div>
-                <div className="text-gray-500 dark:text-gray-600">💡 Fikir</div>
+              <div className="text-center p-4 border border-gray-200 dark:border-gray-800 rounded-lg bg-white dark:bg-gray-900">
+                <div className="mono-number text-2xl font-bold text-gray-900 dark:text-white mb-1">∞</div>
+                <div className="mono-label text-gray-500 dark:text-gray-400">FİKİR</div>
               </div>
             </div>
           </motion.div>
 
           {/* Mobile Apps */}
           <motion.div variants={itemVariants} className="lg:col-span-1">
-            <h4 className="text-base font-medium mb-4">Uygulamalar</h4>
+            <div className="mono-label text-gray-500 dark:text-gray-400 mb-3">MOBİL UYGULAMALAR</div>
+            <h4 className="text-lg font-bold mb-6 tracking-tight">Uygulamalar</h4>
             <div className="space-y-2">
               {mobileApps.map((app, index) => (
                 <motion.div
@@ -158,7 +159,8 @@ export default function Footer() {
 
           {/* Quick Links */}
           <motion.div variants={itemVariants} className="lg:col-span-1">
-            <h4 className="text-base font-medium mb-4">Hızlı Linkler</h4>
+            <div className="mono-label text-gray-500 dark:text-gray-400 mb-3">HIZLI LİNKLER</div>
+            <h4 className="text-lg font-bold mb-6 tracking-tight">Hızlı Linkler</h4>
             <div className="space-y-2">
               {quickLinks.map((link, index) => (
                 <motion.div
@@ -187,7 +189,8 @@ export default function Footer() {
 
           {/* Social & Contact */}
           <motion.div variants={itemVariants} className="lg:col-span-1">
-            <h4 className="text-base font-medium mb-4">İletişim</h4>
+            <div className="mono-label text-gray-500 dark:text-gray-400 mb-3">İLETİŞİM</div>
+            <h4 className="text-lg font-bold mb-6 tracking-tight">İletişim</h4>
             <div className="space-y-3 mb-6">
               {socialLinks.map((link, index) => (
                 <motion.div
@@ -217,12 +220,12 @@ export default function Footer() {
               ))}
             </div>
             {/* Status */}
-            <div className="p-3 rounded-lg border border-gray-200 dark:border-gray-800">
-              <div className="flex items-center space-x-2 mb-1">
-                <div className="w-2 h-2 bg-emerald-500 rounded-full" />
-                <span className="text-emerald-600 dark:text-emerald-400 font-medium text-sm">Yeni projelere açık</span>
+            <div className="p-4 rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+              <div className="flex items-center space-x-2 mb-2">
+                <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
+                <span className="text-emerald-600 dark:text-emerald-400 font-semibold text-sm">Yeni projelere açık</span>
               </div>
-              <p className="text-xs text-gray-600 dark:text-gray-500">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 Hızlı geri dönüş yaparım.
               </p>
             </div>
@@ -240,7 +243,7 @@ export default function Footer() {
             className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0"
           >
             <div className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-500">
-              <span>© 2024 Sencer Gök</span>
+              <span>© {new Date().getFullYear()} Sencer Gök</span>
               <span>•</span>
               <span>Next.js ile geliştirildi</span>
             </div>

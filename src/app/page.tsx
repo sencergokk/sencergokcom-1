@@ -4,6 +4,8 @@ import { Metadata } from 'next'
 // Components
 import HeroSection from '@/components/sections/HeroSection'
 import AboutSection from '@/components/sections/AboutSection'
+import InteractiveTechSection from '@/components/sections/InteractiveTechSection'
+import InteractiveCodeSection from '@/components/sections/InteractiveCodeSection'
 import ProjectsSectionContentful from '@/components/sections/ProjectsSectionContentful'
 import ContactSection from '@/components/sections/ContactSection'
 
@@ -79,8 +81,8 @@ async function ProjectsSection() {
 
 // Metadata for SEO
 export const metadata: Metadata = {
-  title: "Sencer Gök - Frontend Developer & Mobil Yazılım Geliştirici | React Native & Swift Uzmanı",
-  description: "Sencer Gök - Frontend ve mobil yazılım geliştirme uzmanı. React, React Native, Swift ile 7+ mobil uygulama. Modern web arayüzleri ve mobil çözümler. App Store'da 10K+ kullanıcıya ulaşan projeler.",
+  title: "Sencer Gök - Frontend Developer & Mobil Yazılım Geliştirici | React Native & Swift Uzmanı | Ankara",
+  description: "Sencer Gök - Frontend ve mobil yazılım geliştirme uzmanı. React, React Native, Swift ile 7+ mobil uygulama. Modern web arayüzleri ve mobil çözümler. App Store'da 10K+ kullanıcıya ulaşan projeler. Ankara'da freelance yazılım geliştirici.",
   keywords: [
     "Sencer Gök",
     "sencer gök", 
@@ -126,12 +128,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "tr_TR",
     url: "https://sencergok.com",
-    title: "Sencer Gök - Frontend Developer & Mobil Yazılım Geliştirici",
-    description: "Sencer Gök - Frontend ve mobil yazılım uzmanı. React, React Native, Swift ile App Store'da 7+ uygulama, 10K+ kullanıcı. Modern web arayüzleri ve mobil çözümler geliştiren deneyimli developer.",
+    title: "Sencer Gök - Frontend Developer & Mobil Yazılım Geliştirici | React Native & Swift Uzmanı",
+    description: "Sencer Gök - Frontend ve mobil yazılım uzmanı. React, React Native, Swift ile App Store'da 7+ uygulama, 10K+ kullanıcı. Modern web arayüzleri ve mobil çözümler geliştiren deneyimli developer. Ankara'da freelance yazılım geliştirici.",
     siteName: "Sencer Gök Portfolio",
     images: [
       {
-        url: "/og-sencer-gok.jpg",
+        url: "https://sencergok.com/og-sencer-gok.jpg",
         width: 1200,
         height: 630,
         alt: "Sencer Gök - Frontend Developer & Mobil Yazılım Geliştirici"
@@ -140,9 +142,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sencer Gök - Frontend Developer & Mobil Yazılım Geliştirici",
-    description: "Frontend ve mobil yazılım uzmanı Sencer Gök. React, React Native, Swift ile App Store'da 7+ uygulama geliştirdi, 10K+ kullanıcıya ulaştı.",
-    images: ["/og-sencer-gok.jpg"],
+    title: "Sencer Gök - Frontend Developer & Mobil Yazılım Geliştirici | React Native & Swift Uzmanı",
+    description: "Frontend ve mobil yazılım uzmanı Sencer Gök. React, React Native, Swift ile App Store'da 7+ uygulama geliştirdi, 10K+ kullanıcıya ulaştı. Ankara'da freelance yazılım geliştirici.",
+    images: ["https://sencergok.com/og-sencer-gok.jpg"],
     creator: "@sencerdev",
     site: "@sencerdev"
   },
@@ -190,6 +192,12 @@ export default function HomePage() {
 
       {/* About Section */}
       <AboutSection />
+
+      {/* Interactive Tech Section */}
+      <InteractiveTechSection />
+
+      {/* Interactive Code Section */}
+      <InteractiveCodeSection />
 
       {/* Projects Section with Suspense */}
       <Suspense fallback={<ProjectsLoading />}>

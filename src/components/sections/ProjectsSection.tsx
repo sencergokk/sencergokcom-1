@@ -2,7 +2,7 @@
 
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { ExternalLink, Download, Star, Calendar, Smartphone, Sparkles, Rocket } from 'lucide-react'
+import { ExternalLink, Download, Star, Calendar, Smartphone, Rocket } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -124,29 +124,23 @@ export default function ProjectsSection() {
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
           <motion.div variants={itemVariants}>
-            <Badge variant="outline" className="mb-4 px-4 py-2 text-sm font-medium border-gray-300 dark:border-gray-600 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm cursor-default">
-              Eserlerim 🎨
-            </Badge>
+            <div className="mono-label text-gray-500 dark:text-gray-400 mb-6">ÖNE ÇIKAN PROJELER</div>
           </motion.div>
           <motion.h2 
             variants={itemVariants}
-            className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6"
+            className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight"
           >
-            <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Hayallerimi
-            </span>{' '}
-            Kodladığım Uygulamalar
+            Hayallerimi Kodladığım Uygulamalar
           </motion.h2>
           <motion.p 
             variants={itemVariants}
             className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed"
           >
             Kahve molalarında düşündüğüm fikirleri gerçeğe dönüştürdüm! 
-            App Store&apos;da 7+ uygulamamla binlerce kişinin günlük hayatını kolaylaştırıyorum. 
-            Her biri farklı bir hikaye, farklı bir çözüm! 🚀
+            App Store&apos;da 7+ uygulamamla binlerce kişinin günlük hayatını kolaylaştırıyorum.
           </motion.p>
         </motion.div>
 
@@ -161,88 +155,70 @@ export default function ProjectsSection() {
             <motion.div
               key={project.title}
               variants={itemVariants}
-              whileHover={{ y: -8, scale: 1.02, rotate: 1 }}
-              transition={{ duration: 0.3 }}
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.2 }}
               className="cursor-default"
             >
-              <Card className="h-full overflow-hidden border-0 shadow-lg hover:shadow-xl transition-all duration-300 bg-white dark:bg-gray-900 dark:border-gray-700">
-                {/* Header with Gradient */}
-                <div className={`h-32 bg-gradient-to-br ${project.gradient} relative overflow-hidden`}>
-                  <div className="absolute inset-0 bg-black/20" />
+              <Card className="h-full overflow-hidden border border-gray-200 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700 transition-all duration-300 bg-white dark:bg-gray-900 shadow-sm hover:shadow-md">
+                {/* Header */}
+                <div className={`h-40 bg-gradient-to-br ${project.gradient} relative overflow-hidden`}>
+                  <div className="absolute inset-0 bg-black/10" />
                   
-                  {/* Floating emoji */}
-                  <motion.div
-                    className="absolute top-2 right-2 text-2xl"
-                    animate={{
-                      y: [0, -5, 0],
-                      rotate: [0, 5, -5, 0]
-                    }}
-                    transition={{
-                      duration: 3,
-                      repeat: Infinity,
-                      ease: "easeInOut"
-                    }}
-                  >
-                    {project.emoji}
-                  </motion.div>
-                  
-                  <div className="absolute top-4 left-4">
-                    <div className={`w-12 h-12 rounded-xl ${project.iconBg} bg-white/90 backdrop-blur-sm flex items-center justify-center`}>
-                      <Smartphone className={`w-6 h-6 ${project.iconColor}`} />
+                  <div className="absolute top-4 left-4 right-4 flex items-start justify-between">
+                    <div className={`w-10 h-10 rounded-lg ${project.iconBg} bg-white/90 backdrop-blur-sm flex items-center justify-center`}>
+                      <Smartphone className={`w-5 h-5 ${project.iconColor}`} />
                     </div>
-                  </div>
-                  <div className="absolute top-4 right-12">
-                    <Badge variant="secondary" className="bg-white/90 text-gray-800 backdrop-blur-sm cursor-default">
+                    <Badge variant="secondary" className="bg-white/90 text-gray-800 backdrop-blur-sm cursor-default text-xs">
                       {project.category}
                     </Badge>
                   </div>
                   <div className="absolute bottom-4 left-4 right-4">
-                    <h3 className="text-white font-bold text-lg leading-tight">
+                    <h3 className="text-white font-bold text-xl leading-tight">
                       {project.title}
                     </h3>
                   </div>
                 </div>
 
                 {/* Content */}
-                <div className="p-6 space-y-4">
+                <div className="p-6 space-y-5">
                   {/* Stats */}
-                  <div className="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400">
-                    <div className="flex items-center space-x-1">
+                  <div className="flex items-center justify-between pb-4 border-b border-gray-100 dark:border-gray-800">
+                    <div className="flex items-center space-x-1.5">
                       <Star className="w-4 h-4 text-yellow-500 fill-current" />
-                      <span className="font-medium">{project.rating}</span>
+                      <span className="mono-number text-sm font-medium text-gray-900 dark:text-white">{project.rating}</span>
                     </div>
-                    <div className="flex items-center space-x-1">
-                      <Download className="w-4 h-4" />
-                      <span>{project.downloads}</span>
+                    <div className="flex items-center space-x-1.5">
+                      <Download className="w-4 h-4 text-gray-400" />
+                      <span className="mono-number text-sm text-gray-600 dark:text-gray-400">{project.downloads}</span>
                     </div>
-                    <div className="flex items-center space-x-1">
-                      <Calendar className="w-4 h-4" />
-                      <span>{project.year}</span>
+                    <div className="flex items-center space-x-1.5">
+                      <Calendar className="w-4 h-4 text-gray-400" />
+                      <span className="mono-number text-sm text-gray-600 dark:text-gray-400">{project.year}</span>
                     </div>
                   </div>
 
                   {/* Description */}
-                  <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
                     {project.description}
                   </p>
 
                   {/* Features */}
-                  <div className="space-y-2">
-                    <h4 className="text-sm font-semibold text-gray-900 dark:text-white">Süper Özellikler:</h4>
-                    <div className="grid grid-cols-2 gap-1">
+                  <div className="space-y-3">
+                    <div className="mono-label text-gray-500 dark:text-gray-400">ÖZELLİKLER</div>
+                    <div className="grid grid-cols-2 gap-2">
                       {project.features.map((feature, featureIndex) => (
-                        <div key={featureIndex} className="flex items-center space-x-1">
-                          <div className="w-1.5 h-1.5 bg-blue-500 rounded-full" />
-                          <span className="text-xs text-gray-600 dark:text-gray-400">{feature}</span>
+                        <div key={featureIndex} className="flex items-start space-x-2">
+                          <div className="w-1 h-1 mt-1.5 bg-gray-400 rounded-full flex-shrink-0" />
+                          <span className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">{feature}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   {/* Tags */}
-                  <div className="flex flex-wrap gap-1">
+                  <div className="flex flex-wrap gap-2 pt-2">
                     {project.tags.map((tag, tagIndex) => (
-                      <Badge key={tagIndex} variant="outline" className="text-xs px-2 py-0.5 cursor-default border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800">
+                      <Badge key={tagIndex} variant="outline" className="text-xs px-2.5 py-1 cursor-default border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
                         {tag}
                       </Badge>
                     ))}
@@ -258,31 +234,24 @@ export default function ProjectsSection() {
           variants={itemVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="text-center"
+          className="text-center mt-16"
         >
-          <div className="p-8 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-2xl max-w-2xl mx-auto border border-gray-200 dark:border-gray-700">
-            <motion.div 
-              className="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center"
-              whileHover={{ scale: 1.1, rotate: 5 }}
-              transition={{ duration: 0.3 }}
-            >
-              <Sparkles className="w-8 h-8 text-white" />
-            </motion.div>
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-              Daha Fazla Keşfetmeye Hazır mısınız? 🎯
+          <div className="p-10 rounded-2xl max-w-2xl mx-auto border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">
+              Daha Fazla Keşfetmeye Hazır mısınız?
             </h3>
-            <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+            <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-8 text-lg">
               App Store&apos;da tüm uygulamalarımı inceleyebilir, indirip deneyebilir ve 
-              hangi teknolojilerle nelerin mümkün olduğunu görebilirsiniz! 
+              hangi teknolojilerle nelerin mümkün olduğunu görebilirsiniz.
             </p>
             <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               className="cursor-pointer"
             >
               <Button 
                 size="lg" 
-                className="px-8 py-3 text-lg font-semibold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 cursor-pointer"
+                className="px-8 py-3 text-base font-semibold rounded-lg bg-gray-900 text-white hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100 cursor-pointer shadow-sm hover:shadow-md transition-all"
                 asChild
               >
                 <a 
@@ -291,7 +260,7 @@ export default function ProjectsSection() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center space-x-2"
                 >
-                  <Rocket size={20} />
+                  <Rocket size={18} />
                   <span>App Store&apos;da Keşfet</span>
                   <ExternalLink size={16} />
                 </a>

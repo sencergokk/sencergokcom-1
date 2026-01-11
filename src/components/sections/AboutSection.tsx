@@ -116,16 +116,14 @@ export default function AboutSection() {
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
           <motion.div variants={itemVariants}>
-            <Badge variant="outline" className="mb-4 px-4 py-2 text-sm font-medium border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 cursor-default">
-              Çalışma Prensipleri
-            </Badge>
+            <div className="mono-label text-gray-500 dark:text-gray-400 mb-6">ÇALIŞMA PRENSİPLERİ</div>
           </motion.div>
           <motion.h2 
             variants={itemVariants}
-            className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6"
+            className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight"
           >
             Nasıl Çalışırım
           </motion.h2>
@@ -145,10 +143,11 @@ export default function AboutSection() {
           className="mb-20"
         >
           <motion.div variants={itemVariants} className="text-center mb-12">
-            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4">
+            <div className="mono-label text-gray-500 dark:text-gray-400 mb-4">TEMEL İLKELER</div>
+            <h3 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">
               Temel İlkeler
             </h3>
-            <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+            <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
               Her projede öncelik verdiğim prensipler
             </p>
           </motion.div>
@@ -160,14 +159,14 @@ export default function AboutSection() {
                 variants={itemVariants}
                 className="cursor-default"
               >
-                <Card className="p-6 h-full border rounded-xl bg-white dark:bg-gray-900">
-                  <div className="text-center space-y-4">
-                    <div className="text-xs text-gray-500 dark:text-gray-400">İlke</div>
+                <Card className="p-8 h-full border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 hover:border-gray-300 dark:hover:border-gray-700 transition-colors">
+                  <div className="space-y-4">
+                    <div className="mono-label text-gray-500 dark:text-gray-400">İLKE</div>
                     <div>
-                      <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
+                      <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
                         {trait.title}
                       </h4>
-                      <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                      <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
                         {trait.description}
                       </p>
                     </div>
@@ -191,16 +190,16 @@ export default function AboutSection() {
               variants={itemVariants}
               className="cursor-default"
             >
-              <Card className="p-6 h-full border rounded-xl bg-white dark:bg-gray-900">
-                <div className="text-center space-y-4">
-                  <div className={`w-16 h-16 mx-auto rounded-2xl ${achievement.bgColor} flex items-center justify-center`}>
-                    <achievement.icon className={`w-8 h-8 ${achievement.color}`} />
+              <Card className="p-8 h-full border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 hover:border-gray-300 dark:hover:border-gray-700 transition-colors">
+                <div className="space-y-5">
+                  <div className={`w-14 h-14 rounded-xl ${achievement.bgColor} flex items-center justify-center`}>
+                    <achievement.icon className={`w-7 h-7 ${achievement.color}`} />
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
                       {achievement.title}
                     </h3>
-                    <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
                       {achievement.description}
                     </p>
                   </div>
@@ -218,10 +217,11 @@ export default function AboutSection() {
           className="space-y-12"
         >
           <motion.div variants={itemVariants} className="text-center">
-            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4">
+            <div className="mono-label text-gray-500 dark:text-gray-400 mb-4">TEKNOLOJİ YIĞINI</div>
+            <h3 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">
               Kullandığım Araçlar
             </h3>
-            <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+            <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
               Projelere göre seçtiğim teknolojiler. Aşağıda öne çıkanlar.
             </p>
           </motion.div>
@@ -229,16 +229,16 @@ export default function AboutSection() {
           {/* Tag board layout */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {skills.map((group) => (
-              <Card key={group.category} className="p-6 border rounded-xl bg-white dark:bg-gray-900">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className={`w-10 h-10 rounded-lg ${group.bgColor} flex items-center justify-center`}>
-                    <group.icon className={`w-5 h-5 ${group.color}`} />
+              <Card key={group.category} className="p-8 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 hover:border-gray-300 dark:hover:border-gray-700 transition-colors">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className={`w-12 h-12 rounded-xl ${group.bgColor} flex items-center justify-center`}>
+                    <group.icon className={`w-6 h-6 ${group.color}`} />
                   </div>
-                  <div className="text-base font-semibold">{group.category.replace(/ [^ ]+$/, '')}</div>
+                  <div className="text-lg font-semibold text-gray-900 dark:text-white">{group.category.replace(/ [^ ]+$/, '')}</div>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {group.items.map((tool) => (
-                    <Badge key={tool.name} variant="outline" className="px-2.5 py-1 text-xs border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900">
+                    <Badge key={tool.name} variant="outline" className="px-3 py-1.5 text-xs border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
                       {tool.name}
                     </Badge>
                   ))}
