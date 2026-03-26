@@ -1,8 +1,11 @@
-import { Metadata } from 'next'
-import { notFound } from 'next/navigation'
-import { getBlogPostBySlug, getBlogPosts } from '@/services/blog'
-import BlogPost from '@/components/sections/BlogPost'
-import { generateExcerpt } from '@/lib/excerpt'
+import type { Metadata } from "next"
+import { notFound } from "next/navigation"
+import { getBlogPostBySlug, getBlogPosts } from "@/services/blog"
+import BlogPost from "@/components/sections/BlogPost"
+import { generateExcerpt } from "@/lib/excerpt"
+import { siteConfig, siteUrl } from "@/lib/site-config"
+
+const defaultOg = `${siteUrl}/opengraph-image`
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -17,8 +20,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   
   if (!post) {
     return {
-      title: 'Blog Yazısı Bulunamadı - Sencer Gök',
-      description: 'Aradığınız blog yazısı bulunamadı. Sencer Gök\'ün frontend ve mobil yazılım geliştirme üzerine diğer yazılarına göz atabilirsiniz.',
+      title: `Yazı bulunamadı — ${siteConfig.name}`,
+      description: `Aradığınız blog yazısı yok veya kaldırılmış olabilir. ${siteConfig.name} blog ana sayfasına dönebilirsiniz.`,
       robots: { index: false, follow: true }
     }
   }
@@ -102,52 +105,26 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
         }
       ] : [
         {
-          url: "/og-sencer-gok-blog.jpg",
+          url: defaultOg,
           width: 1200,
           height: 630,
-          alt: `${title} - Sencer Gök Blog`
-        }
+          alt: `${title} — ${siteConfig.name}`,
+        },
       ],
     },
     twitter: {
       card: "summary_large_image",
       title: finalTitle,
       description: finalDescription,
-      images: featuredImage && featuredImage.fields.file ? [`https:${featuredImage.fields.file.url}`] : ["/og-sencer-gok-blog.jpg"],
-      creator: "@sencerdev",
-      site: "@sencerdev"
-    },
-    robots: {
-      index: true,
-      follow: true,
-      nocache: false,
-      googleBot: {
-        index: true,
-        follow: true,
-        noimageindex: false,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
-    other: {
-      "article:author": author || "Sencer Gök",
-      "article:published_time": publishedDate,
-      "article:modified_time": post.sys.updatedAt,
-      "article:section": "Technology",
-      "article:tag": [...(tags || []), ...(metaKeywords || [])].join(', '),
-      "blog-author": "Sencer Gök",
-      "content-language": "tr-TR",
-      "article-topics": "Frontend Development, Mobil Yazılım, React, iOS Development",
-      "author-expertise": "Frontend Developer & Mobil Yazılım Geliştirici",
-      // Additional SEO meta tags
-      "og:image:alt": String(featuredImage?.fields.title) || metaTitle || title,
-      "og:locale": "tr_TR",
-      "og:site_name": "Sencer Gök Blog"
+      images:
+        featuredImage && featuredImage.fields.file
+          ? [`https:${featuredImage.fields.file.url}`]
+          : [defaultOg],
+      creator: siteConfig.twitterHandle,
     },
     alternates: {
-      canonical: `https://sencergok.com/blog/${slug}`
-    }
+      canonical: `${siteUrl}/blog/${slug}`,
+    },
   }
 }
 
@@ -177,12 +154,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const allPosts = await getBlogPosts()
 
   return (
-    <main className="min-h-screen bg-white dark:bg-gray-900">
+    <main className="min-h-screen bg-background">
       <BlogPost post={post} allPosts={allPosts} />
     </main>
   )
 }
 
 // ISR Configuration
-export const revalidate = 30 // Revalidate every 5 minutes
-export const dynamic = 'force-static' 
+export const revalidate = 3600
+export const dynamic = "force-static"

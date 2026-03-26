@@ -2,7 +2,7 @@
 
 import { motion, useInView } from 'framer-motion'
 import { useRef, useState } from 'react'
-import { Mail, Phone, MapPin, Send, Clock, CheckCircle, Coffee, Heart } from 'lucide-react'
+import { Mail, Phone, MapPin, Send, Clock, CheckCircle, FileText, Heart } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 
@@ -24,27 +24,27 @@ export default function ContactSection() {
       title: 'Email',
       value: 'sencergok@outlook.com',
       href: 'mailto:sencergok@outlook.com',
-      color: 'text-blue-600 dark:text-blue-400',
-      bgColor: 'bg-blue-100 dark:bg-blue-900/30',
-      description: 'En hızlı ulaşım yolu! ✉️'
+      color: "text-foreground",
+      bgColor: "bg-surface-muted border border-border-subtle",
+      description: "En hızlı ulaşım yolu",
     },
     {
       icon: Phone,
       title: 'Telefon',
       value: '+90 545 810 7460',
       href: 'tel:+905458107460',
-      color: 'text-green-600 dark:text-green-400',
-      bgColor: 'bg-green-100 dark:bg-green-900/30',
-      description: 'Acil durumlar için 📞'
+      color: "text-foreground",
+      bgColor: "bg-surface-muted border border-border-subtle",
+      description: "Acil durumlar için",
     },
     {
       icon: MapPin,
       title: 'Konum',
-      value: 'Ankara, Türkiye 🇹🇷',
-      href: '#',
-      color: 'text-purple-600 dark:text-purple-400',
-      bgColor: 'bg-purple-100 dark:bg-purple-900/30',
-      description: 'Remote çalışmaya açığım 🌍'
+      value: "Ankara, Türkiye",
+      href: "#",
+      color: "text-accent-premium dark:text-accent-premium-muted",
+      bgColor: "bg-surface-muted border border-border-subtle",
+      description: "Uzaktan iş birliğine açığım",
     }
   ]
 
@@ -112,7 +112,7 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" ref={ref} className="py-20 bg-white dark:bg-gray-900">
+    <section id="contact" ref={ref} className="border-t border-border-subtle bg-background py-24">
       <div className="container mx-auto px-4">
         <motion.div
           variants={containerVariants}
@@ -121,17 +121,17 @@ export default function ContactSection() {
           className="text-center mb-20"
         >
           <motion.div variants={itemVariants}>
-            <div className="mono-label text-gray-500 dark:text-gray-400 mb-6">İLETİŞİME GEÇ</div>
+            <div className="mono-label text-muted-foreground mb-6">İletişime geç</div>
           </motion.div>
           <motion.h2 
             variants={itemVariants}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight"
+            className="font-display text-4xl md:text-5xl lg:text-[3.25rem] font-normal text-foreground mb-6 tracking-tight"
           >
             İletişim
           </motion.h2>
           <motion.p 
             variants={itemVariants}
-            className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed"
+            className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed"
           >
             Projeniz için hızlı bir görüşme planlayalım.
           </motion.p>
@@ -146,9 +146,9 @@ export default function ContactSection() {
             className="space-y-8"
           >
             <motion.div variants={itemVariants}>
-              <div className="mono-label text-gray-500 dark:text-gray-400 mb-4">İLETİŞİM BİLGİLERİ</div>
-              <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-8 tracking-tight">
-                İletişim Bilgileri
+              <div className="mono-label text-muted-foreground mb-4">İletişim bilgileri</div>
+              <h3 className="mb-8 font-display text-2xl font-normal tracking-tight text-foreground md:text-3xl">
+                Doğrudan ulaşım
               </h3>
             </motion.div>
 
@@ -162,7 +162,7 @@ export default function ContactSection() {
                   transition={{ duration: 0.2 }}
                   className="cursor-pointer"
                 >
-                  <Card className="p-6 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 hover:border-gray-300 dark:hover:border-gray-700 transition-colors">
+                  <Card className="rounded-2xl border border-border-subtle bg-surface-elevated/90 p-6 backdrop-blur-sm transition-colors hover:border-accent-premium/25 dark:hover:border-accent-premium-muted/20">
                     <a 
                       href={contact.href}
                       className="flex items-center space-x-4 group"
@@ -171,13 +171,13 @@ export default function ContactSection() {
                         <contact.icon className={`w-6 h-6 ${contact.color}`} />
                       </div>
                       <div className="flex-1">
-                        <h4 className="font-semibold text-gray-900 dark:text-white group-hover:text-gray-700 dark:group-hover:text-gray-300 transition-colors duration-200 mb-1">
+                        <h4 className="mb-1 font-semibold text-foreground transition-colors duration-200 group-hover:text-accent-premium dark:group-hover:text-accent-premium-muted">
                           {contact.title}
                         </h4>
-                        <p className="text-gray-600 dark:text-gray-400 group-hover:text-gray-800 dark:group-hover:text-gray-300 transition-colors duration-200">
+                        <p className="text-muted-foreground transition-colors duration-200 group-hover:text-foreground">
                           {contact.value}
                         </p>
-                        <p className="text-xs text-gray-500 dark:text-gray-500 mt-1.5">
+                        <p className="mt-1.5 text-xs text-muted-foreground/80">
                           {contact.description}
                         </p>
                       </div>
@@ -192,48 +192,50 @@ export default function ContactSection() {
               {/* Response Time */}
               <motion.div 
                 variants={itemVariants}
-                className="p-4 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950"
+                className="rounded-xl border border-border-subtle bg-surface-muted/80 p-4 backdrop-blur-sm"
               >
-                <div className="flex items-center space-x-2 mb-2">
-                  <Clock className="w-4 h-4" />
-                  <h4 className="font-semibold text-gray-900 dark:text-white text-sm">Yanıt Süresi</h4>
+                <div className="mb-2 flex items-center space-x-2">
+                  <Clock className="h-4 w-4 text-muted-foreground" />
+                  <h4 className="text-sm font-semibold text-foreground">Yanıt süresi</h4>
                 </div>
-                <p className="text-gray-600 dark:text-gray-400 text-xs leading-relaxed">
-                  Genellikle <span className="font-semibold text-blue-600 dark:text-blue-400">24 saat</span> içinde 
-                  size geri dönüş yapıyorum. Kahve molalarımda mesajları kontrol ederim! ☕
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  Genellikle{" "}
+                  <span className="font-semibold text-accent-premium dark:text-accent-premium-muted">
+                    24 saat
+                  </span>{" "}
+                  içinde dönüş yapıyorum.
                 </p>
               </motion.div>
 
               {/* Availability */}
               <motion.div 
                 variants={itemVariants}
-                className="p-4 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950"
+                className="rounded-xl border border-border-subtle bg-surface-muted/80 p-4 backdrop-blur-sm"
               >
-                <div className="flex items-center space-x-2 mb-2">
-                  <CheckCircle className="w-4 h-4" />
-                  <h4 className="font-semibold text-gray-900 dark:text-white text-sm">Müsaitlik</h4>
+                <div className="mb-2 flex items-center space-x-2">
+                  <CheckCircle className="h-4 w-4 text-muted-foreground" />
+                  <h4 className="text-sm font-semibold text-foreground">Müsaitlik</h4>
                 </div>
-                <div className="flex items-center space-x-1 mb-1">
-                  <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                  <span className="text-green-700 dark:text-green-400 font-medium text-xs">Yeni projeler için müsait!</span>
+                <div className="mb-1 flex items-center space-x-2">
+                  <div className="h-2 w-2 animate-pulse rounded-full bg-accent-premium shadow-[0_0_8px_oklch(0.55_0.11_55/0.5)]" />
+                  <span className="text-xs font-medium text-foreground">Yeni projelere açık</span>
                 </div>
-                <p className="text-gray-600 dark:text-gray-400 text-xs">
-                  Özellikle yaratıcı ve eğlenceli projelere açığım 🚀
+                <p className="text-xs text-muted-foreground">
+                  Özellikle net kapsamlı ve ürün odaklı projelere ilgi duyuyorum.
                 </p>
               </motion.div>
 
               {/* Fun Facts */}
               <motion.div 
                 variants={itemVariants}
-                className="p-4 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950"
+                className="rounded-xl border border-border-subtle bg-surface-muted/80 p-4 backdrop-blur-sm"
               >
-                <div className="flex items-center space-x-2 mb-2">
-                  <Coffee className="w-4 h-4" />
-                  <h4 className="font-semibold text-gray-900 dark:text-white text-sm">Not</h4>
+                <div className="mb-2 flex items-center space-x-2">
+                  <FileText className="h-4 w-4 text-muted-foreground" />
+                  <h4 className="text-sm font-semibold text-foreground">Not</h4>
                 </div>
-                <p className="text-gray-600 dark:text-gray-400 text-xs">
-                  En iyi fikirlerim gece 00:00-03:00 arası geliyor. O yüzden gece mesaj atarsanız 
-                  hemen cevap verebilirim! 🌙
+                <p className="text-xs text-muted-foreground">
+                  Mesajınızı mümkün olduğunca detaylı yazmanız, doğru teklif ve süre için yardımcı olur.
                 </p>
               </motion.div>
             </div>
@@ -246,11 +248,11 @@ export default function ContactSection() {
             animate={isInView ? "visible" : "hidden"}
           >
             <motion.div variants={itemVariants}>
-              <Card className="p-8 border border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900">
+              <Card className="rounded-2xl border border-border-subtle bg-surface-elevated/95 p-8 backdrop-blur-sm premium-ring">
                 <div className="mb-8">
-                  <div className="mono-label text-gray-500 dark:text-gray-400 mb-3">MESAJ GÖNDER</div>
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
-                    Mesaj Gönder
+                  <div className="mono-label mb-3 text-muted-foreground">Mesaj gönder</div>
+                  <h3 className="font-display text-2xl font-normal tracking-tight text-foreground">
+                    Bana yazın
                   </h3>
                 </div>
 
@@ -258,12 +260,12 @@ export default function ContactSection() {
                   <motion.div
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-700 rounded-lg"
+                    className="mb-6 rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-4 dark:border-emerald-400/20 dark:bg-emerald-500/15"
                   >
                     <div className="flex items-center space-x-2">
-                      <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />
-                      <span className="text-green-800 dark:text-green-300 font-medium">
-                        Mesajınız başarıyla gönderildi! Kahve molasında size dönüş yapacağım ☕
+                      <CheckCircle className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                      <span className="font-medium text-emerald-900 dark:text-emerald-100">
+                        Mesajınız iletildi. En kısa sürede dönüş yapacağım.
                       </span>
                     </div>
                   </motion.div>
@@ -272,8 +274,8 @@ export default function ContactSection() {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <motion.div variants={itemVariants}>
-                      <label htmlFor="name" className="block mono-label text-gray-500 dark:text-gray-400 mb-2">
-                        AD SOYAD *
+                      <label htmlFor="name" className="mono-label mb-2 block text-muted-foreground">
+                        Ad soyad *
                       </label>
                       <input
                         type="text"
@@ -282,13 +284,13 @@ export default function ContactSection() {
                         value={formData.name}
                         onChange={handleInputChange}
                         required
-                        className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-gray-900 dark:focus:ring-white focus:border-transparent transition-all duration-200 bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
+                        className="w-full rounded-xl border border-border-subtle bg-background px-4 py-3 text-foreground transition-all duration-200 focus:border-accent-premium/40 focus:outline-none focus:ring-2 focus:ring-accent-premium/20 dark:focus:border-accent-premium-muted/40 dark:focus:ring-accent-premium-muted/20"
                         placeholder="Adınızı girin"
                       />
                     </motion.div>
                     <motion.div variants={itemVariants}>
-                      <label htmlFor="email" className="block mono-label text-gray-500 dark:text-gray-400 mb-2">
-                        EMAIL *
+                      <label htmlFor="email" className="mono-label mb-2 block text-muted-foreground">
+                        E-posta *
                       </label>
                       <input
                         type="email"
@@ -297,15 +299,15 @@ export default function ContactSection() {
                         value={formData.email}
                         onChange={handleInputChange}
                         required
-                        className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-gray-900 dark:focus:ring-white focus:border-transparent transition-all duration-200 bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
+                        className="w-full rounded-xl border border-border-subtle bg-background px-4 py-3 text-foreground transition-all duration-200 focus:border-accent-premium/40 focus:outline-none focus:ring-2 focus:ring-accent-premium/20 dark:focus:border-accent-premium-muted/40 dark:focus:ring-accent-premium-muted/20"
                         placeholder="email@example.com"
                       />
                     </motion.div>
                   </div>
 
                   <motion.div variants={itemVariants}>
-                    <label htmlFor="subject" className="block mono-label text-gray-500 dark:text-gray-400 mb-2">
-                      KONU *
+                    <label htmlFor="subject" className="mono-label mb-2 block text-muted-foreground">
+                      Konu *
                     </label>
                     <input
                       type="text"
@@ -314,14 +316,14 @@ export default function ContactSection() {
                       value={formData.subject}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-gray-900 dark:focus:ring-white focus:border-transparent transition-all duration-200 bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
+                      className="w-full rounded-xl border border-border-subtle bg-background px-4 py-3 text-foreground transition-all duration-200 focus:border-accent-premium/40 focus:outline-none focus:ring-2 focus:ring-accent-premium/20 dark:focus:border-accent-premium-muted/40 dark:focus:ring-accent-premium-muted/20"
                       placeholder="Hangi konuda konuşmak istiyorsunuz?"
                     />
                   </motion.div>
 
                   <motion.div variants={itemVariants}>
-                    <label htmlFor="message" className="block mono-label text-gray-500 dark:text-gray-400 mb-2">
-                      MESAJINIZ *
+                    <label htmlFor="message" className="mono-label mb-2 block text-muted-foreground">
+                      Mesajınız *
                     </label>
                     <textarea
                       id="message"
@@ -330,7 +332,7 @@ export default function ContactSection() {
                       onChange={handleInputChange}
                       required
                       rows={6}
-                      className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-gray-900 dark:focus:ring-white focus:border-transparent transition-all duration-200 resize-none bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
+                      className="w-full resize-none rounded-xl border border-border-subtle bg-background px-4 py-3 text-foreground transition-all duration-200 focus:border-accent-premium/40 focus:outline-none focus:ring-2 focus:ring-accent-premium/20 dark:focus:border-accent-premium-muted/40 dark:focus:ring-accent-premium-muted/20"
                       placeholder="Projenizden bahsedin, sorularınızı sorun ya da sadece merhaba deyin!"
                     />
                   </motion.div>
@@ -344,7 +346,7 @@ export default function ContactSection() {
                     <Button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full px-8 py-3 text-base font-semibold rounded-lg bg-gray-900 text-white hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-sm hover:shadow-md transition-all"
+                      className="w-full cursor-pointer rounded-xl bg-primary px-8 py-3 text-base font-semibold text-primary-foreground shadow-md transition-all hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {isSubmitting ? (
                         <div className="flex items-center space-x-2">

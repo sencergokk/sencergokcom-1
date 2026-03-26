@@ -6,6 +6,7 @@ import { ExternalLink, Download, Star, Calendar, Smartphone, Rocket } from 'luci
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { appStoreDeveloperUrl } from '@/lib/site-config'
 
 export default function ProjectsSection() {
   const ref = useRef(null)
@@ -139,8 +140,8 @@ export default function ProjectsSection() {
             variants={itemVariants}
             className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed"
           >
-            Kahve molalarında düşündüğüm fikirleri gerçeğe dönüştürdüm! 
-            App Store&apos;da 7+ uygulamamla binlerce kişinin günlük hayatını kolaylaştırıyorum.
+            Fikirleri ürüne dönüştürüyorum; App Store&apos;da yayınlanan uygulamalarımla geniş bir
+            kullanıcı kitlesine ulaşıyorum.
           </motion.p>
         </motion.div>
 
@@ -255,7 +256,7 @@ export default function ProjectsSection() {
                 asChild
               >
                 <a 
-                  href="https://apps.apple.com/us/developer/sencer-gok/id1777568061"
+                  href={appStoreDeveloperUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center space-x-2"

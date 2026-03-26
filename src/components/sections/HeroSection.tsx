@@ -1,67 +1,101 @@
-'use client'
+"use client"
 
-import { ExternalLink, ArrowRight } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { useRef } from 'react'
+import { ExternalLink, ArrowRight } from "lucide-react"
+import { appStoreDeveloperUrl } from "@/lib/site-config"
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { useRef } from "react"
 
 export default function HeroSection() {
   const ref = useRef<HTMLDivElement>(null)
 
   const skills = [
-    "React & Next.js 🚀",
-    "React Native 📱", 
-    "TypeScript 💪", 
-    "Swift & SwiftUI 🍎",
-    "Node.js ⚡",
-    "UI/UX Design 🎨"
+    "Next.js",
+    "Java Spring Boot",
+    "SwiftUI",
+    "React",
+    "React Native",
+    "TypeScript",
   ]
 
-  // intentionally simplified hero; fun facts removed
-
   return (
-    <section ref={ref} className="relative overflow-hidden border-b border-gray-100 dark:border-gray-800">
-      <div className="container mx-auto px-4 pt-32 pb-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-          {/* Left: Text */}
+    <section
+      ref={ref}
+      className="relative overflow-hidden border-b border-border-subtle grain-overlay"
+    >
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_70%_-20%,oklch(0.72_0.12_62/0.18),transparent)] dark:bg-[radial-gradient(ellipse_80%_60%_at_70%_-20%,oklch(0.55_0.11_55/0.25),transparent)]"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-accent-premium/10 blur-3xl dark:bg-accent-premium/15"
+        aria-hidden
+      />
+
+      <div className="container relative mx-auto px-4 pt-32 pb-28 md:pb-32">
+        <div className="grid grid-cols-1 gap-16 md:grid-cols-2 md:items-center">
           <div className="space-y-8">
             <div>
-              <div className="inline-flex items-center gap-2 mono-label text-gray-500 dark:text-gray-400">
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                YENİ PROJELER İÇİN MÜSAİT
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-border-subtle bg-surface-elevated/80 px-4 py-2 mono-label text-muted-foreground backdrop-blur-sm">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent-premium shadow-[0_0_12px_oklch(0.55_0.11_55/0.6)]" />
+                Yeni projeler için müsait
               </div>
             </div>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-gray-900 dark:text-white leading-[1.1]">
-              Sade, hızlı ve kullanıcı odaklı ürünler geliştiriyorum.
+            <h1 className="font-display text-4xl font-normal leading-[1.08] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-[3.35rem] lg:leading-[1.06]">
+              Sade, hızlı ve kullanıcı odaklı{" "}
+              <span className="text-accent-premium dark:text-accent-premium-muted">ürünler</span>{" "}
+              geliştiriyorum.
             </h1>
-            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-xl leading-relaxed">
-              React, React Native ve Swift ile modern arayüzler ve App Store&apos;da yayınlanan mobil uygulamalar.
+            <p className="max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+              <span className="text-foreground/95">
+                Web ve mobil uygulama
+              </span>{" "}
+              geliştiriyorum; ölçeklenebilir arayüzler ve sürdürülebilir mimariye odaklanıyorum.
+              Özellikle{" "}
+              <span className="font-medium text-accent-premium dark:text-accent-premium-muted">
+                Next.js
+              </span>
+              ,{" "}
+              <span className="font-medium text-accent-premium dark:text-accent-premium-muted">
+                Java Spring Boot
+              </span>{" "}
+              ve{" "}
+              <span className="font-medium text-accent-premium dark:text-accent-premium-muted">
+                SwiftUI
+              </span>{" "}
+              ile projeler hayata geçiriyorum.
             </p>
             <div className="flex flex-wrap gap-2">
               {skills.map((skill) => (
-                <Badge key={skill} variant="outline" className="px-3 py-1.5 text-xs border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <Badge
+                  key={skill}
+                  variant="outline"
+                  className="border-border-subtle bg-surface-elevated/90 px-3 py-1.5 text-xs font-normal text-foreground/90 backdrop-blur-sm hover:border-accent-premium/40 hover:bg-muted/50"
+                >
                   {skill}
                 </Badge>
               ))}
             </div>
-            <div className="flex items-center gap-4 pt-4">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <Button
                 size="lg"
-                className="rounded-lg bg-gray-900 text-white hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100 transition-all duration-200 shadow-sm hover:shadow-md"
-                onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+                className="rounded-xl bg-primary text-primary-foreground shadow-md hover:bg-primary/90 dark:shadow-lg"
+                onClick={() =>
+                  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
+                }
               >
-                İletişime Geç
+                İletişime geç
                 <ArrowRight className="ml-2" size={18} />
               </Button>
               <Button
                 variant="outline"
                 size="lg"
-                className="rounded-lg border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800"
+                className="rounded-xl border-border-subtle bg-transparent hover:bg-muted/50"
                 onClick={() => {
-                  const link = document.createElement('a')
-                  link.href = '/SencerGok_Ozgecmis.pdf'
-                  link.download = 'SencerGok_Ozgecmis.pdf'
-                  link.target = '_blank'
+                  const link = document.createElement("a")
+                  link.href = "/SencerGok_Ozgecmis.pdf"
+                  link.download = "SencerGok_Ozgecmis.pdf"
+                  link.target = "_blank"
                   document.body.appendChild(link)
                   link.click()
                   document.body.removeChild(link)
@@ -71,36 +105,42 @@ export default function HeroSection() {
               </Button>
             </div>
           </div>
-          {/* Right: Stats Panel */}
+
           <div className="relative">
-            <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-8 shadow-sm">
-              <div className="flex items-center justify-between mb-8">
+            <div className="premium-ring rounded-2xl border border-border-subtle bg-surface-elevated/90 p-8 backdrop-blur-sm dark:bg-surface/80">
+              <div className="mb-8 flex items-center justify-between gap-4">
                 <div>
-                  <div className="mono-label text-gray-500 dark:text-gray-400 mb-2">UYGULAMA MAĞAZASI</div>
-                  <div className="text-3xl font-bold text-gray-900 dark:text-white">7+ Uygulama</div>
+                  <div className="mono-label mb-2 text-muted-foreground">App Store</div>
+                  <div className="font-display text-3xl text-foreground">7+ uygulama</div>
                 </div>
                 <a
-                  href="https://apps.apple.com/us/developer/sencer-gok/id1777568061"
+                  href={appStoreDeveloperUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
+                  className="inline-flex shrink-0 items-center text-sm font-medium text-accent-premium hover:text-accent-premium-muted dark:text-accent-premium-muted dark:hover:text-accent-premium"
                 >
-                  Tümünü Gör
+                  Tümünü gör
                   <ExternalLink className="ml-1.5" size={14} />
                 </a>
               </div>
-              <div className="grid grid-cols-3 gap-4">
-                <div className="p-5 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-100 dark:border-gray-800">
-                  <div className="mono-number text-3xl font-bold text-gray-900 dark:text-white mb-1">10K+</div>
-                  <div className="mono-label text-gray-500 dark:text-gray-400">KULLANICI</div>
+              <div className="grid grid-cols-3 gap-3">
+                <div className="rounded-xl border border-border-subtle bg-surface-muted/80 p-5 dark:bg-surface-muted/50">
+                  <div className="mono-number mb-1 text-2xl font-semibold text-foreground md:text-3xl">
+                    10K+
+                  </div>
+                  <div className="mono-label text-muted-foreground">Kullanıcı</div>
                 </div>
-                <div className="p-5 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-100 dark:border-gray-800">
-                  <div className="mono-number text-3xl font-bold text-gray-900 dark:text-white mb-1">3+</div>
-                  <div className="mono-label text-gray-500 dark:text-gray-400">YIL</div>
+                <div className="rounded-xl border border-border-subtle bg-surface-muted/80 p-5 dark:bg-surface-muted/50">
+                  <div className="mono-number mb-1 text-2xl font-semibold text-foreground md:text-3xl">
+                    3+
+                  </div>
+                  <div className="mono-label text-muted-foreground">Yıl</div>
                 </div>
-                <div className="p-5 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-100 dark:border-gray-800">
-                  <div className="mono-number text-3xl font-bold text-gray-900 dark:text-white mb-1">7+</div>
-                  <div className="mono-label text-gray-500 dark:text-gray-400">UYGULAMA</div>
+                <div className="rounded-xl border border-border-subtle bg-surface-muted/80 p-5 dark:bg-surface-muted/50">
+                  <div className="mono-number mb-1 text-2xl font-semibold text-foreground md:text-3xl">
+                    7+
+                  </div>
+                  <div className="mono-label text-muted-foreground">Uygulama</div>
                 </div>
               </div>
             </div>
@@ -109,4 +149,4 @@ export default function HeroSection() {
       </div>
     </section>
   )
-} 
+}

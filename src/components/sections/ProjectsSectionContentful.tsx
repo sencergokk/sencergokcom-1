@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { ProjectEntry } from '@/types/contentful'
+import { appStoreDeveloperUrl } from '@/lib/site-config'
 
 interface ProjectsSectionProps {
   projects: ProjectEntry[]
@@ -45,9 +46,9 @@ export default function ProjectsSectionContentful({
 
   if (!projects || projects.length === 0) {
     return (
-      <section id="projects" className="py-20 bg-gray-50 dark:bg-gray-900">
+      <section id="projects" className="py-24 bg-surface-muted">
         <div className="container mx-auto px-4 text-center">
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-muted-foreground">
             Şu anda listelenecek proje bulunmuyor.
           </p>
         </div>
@@ -56,12 +57,16 @@ export default function ProjectsSectionContentful({
   }
 
   return (
-    <section id="projects" ref={ref} className="py-20 bg-gray-50 dark:bg-gray-900">
+    <section id="projects" ref={ref} className="border-t border-border-subtle bg-surface-muted py-24">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <div className="mono-label text-gray-500 dark:text-gray-400 mb-6">ÖNE ÇIKAN PROJELER</div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">{title}</h2>
-          <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">{description}</p>
+          <div className="mono-label text-muted-foreground mb-6">Öne çıkan projeler</div>
+          <h2 className="font-display text-4xl md:text-5xl lg:text-[3.25rem] font-normal text-foreground mb-6 tracking-tight">
+            {title}
+          </h2>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            {description}
+          </p>
         </div>
 
         {/* Featured project + compact list */}
@@ -71,7 +76,7 @@ export default function ProjectsSectionContentful({
             {(() => {
               const featured = projects[0]
               return (
-                <Card className="overflow-hidden border border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-gray-900 hover:border-gray-300 dark:hover:border-gray-700 transition-colors shadow-sm">
+                <Card className="premium-ring overflow-hidden rounded-2xl border border-border-subtle bg-surface-elevated/95 backdrop-blur-sm transition-colors hover:border-accent-premium/25 dark:hover:border-accent-premium-muted/20">
                   <div className="flex flex-col md:flex-row">
                     <div className="relative md:w-1/2 aspect-video md:aspect-auto">
                       {getAssetUrl(featured.thumbnail) || getAssetUrl(featured.images?.[0]) ? (
@@ -83,21 +88,25 @@ export default function ProjectsSectionContentful({
                           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 50vw"
                         />
                       ) : (
-                        <div className="absolute inset-0 bg-gray-200 dark:bg-gray-800" />
+                        <div className="absolute inset-0 bg-surface-muted" />
                       )}
                     </div>
                     <div className="md:w-1/2 p-6 md:p-8 flex flex-col gap-4">
-                      <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2">
-                        <span className="px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-300">{featured.category}</span>
+                      <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
+                        <span className="rounded-md border border-border-subtle bg-surface-muted px-2 py-0.5 text-foreground/90">
+                          {featured.category}
+                        </span>
                         <span>•</span>
                         <span className="mono-number">{formatDate(featured.releaseDate)}</span>
                       </div>
-                      <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-3 tracking-tight">{featured.title}</h3>
-                      <p className="text-gray-600 dark:text-gray-400 line-clamp-3 leading-relaxed">{featured.description}</p>
+                      <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-3 tracking-tight">
+                        {featured.title}
+                      </h3>
+                      <p className="text-muted-foreground line-clamp-3 leading-relaxed">{featured.description}</p>
                       {featured.technologies && featured.technologies.length > 0 && (
                         <div className="flex flex-wrap gap-1">
                           {(Array.isArray(featured.technologies) ? featured.technologies : []).slice(0, 5).map((tech, idx) => (
-                            <Badge key={idx} variant="outline" className="text-xs px-2 py-0.5 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900">
+                            <Badge key={idx} variant="outline" className="text-xs px-2 py-0.5 border-border-subtle bg-background/80">
                               {tech}
                             </Badge>
                           ))}
@@ -127,31 +136,33 @@ export default function ProjectsSectionContentful({
             {/* Compact list */}
             {projects.length > 1 && (
               <div className="space-y-4">
-                <div className="mono-label text-gray-500 dark:text-gray-400 mb-2">DİĞER PROJELER</div>
-                <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-4 tracking-tight">Diğer projeler</h4>
-                <ul className="divide-y divide-gray-200 dark:divide-gray-800 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 max-h-96 overflow-y-auto">
+                <div className="mono-label text-muted-foreground mb-2">Diğer projeler</div>
+                <h4 className="mb-4 text-lg font-semibold tracking-tight text-foreground">Liste</h4>
+                <ul className="max-h-96 divide-y divide-border-subtle overflow-y-auto rounded-xl border border-border-subtle bg-surface-elevated/90 backdrop-blur-sm">
                   {projects.slice(1).map((p) => (
                     <li key={p.id} className="p-4">
                       <div className="flex items-center gap-4">
-                        <div className="relative w-12 h-12 rounded-md overflow-hidden bg-gray-100 dark:bg-gray-800 flex-shrink-0">
+                        <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-md bg-surface-muted">
                           {getAssetUrl(p.thumbnail) || getAssetUrl(p.images?.[0]) ? (
                             <Image src={getAssetUrl(p.thumbnail) || getAssetUrl(p.images?.[0]) || ''} alt={p.title} fill className="object-cover" />
                           ) : null}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
-                            <span className="px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-300">{p.category}</span>
+                          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                            <span className="rounded-md border border-border-subtle bg-surface-muted px-2 py-0.5 text-foreground/90">
+                              {p.category}
+                            </span>
                             <span>•</span>
                             <span>{formatDate(p.releaseDate)}</span>
                           </div>
-                          <div className="text-sm font-medium text-gray-900 dark:text-white truncate">{p.title}</div>
+                          <div className="truncate text-sm font-medium text-foreground">{p.title}</div>
                         </div>
                         <div className="flex items-center gap-2">
                           {p.appStoreUrl && (
-                            <a href={p.appStoreUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-gray-700 dark:text-gray-300 hover:underline">App Store</a>
+                            <a href={p.appStoreUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-accent-premium hover:underline dark:text-accent-premium-muted">App Store</a>
                           )}
                           {p.githubUrl && (
-                            <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-gray-700 dark:text-gray-300 hover:underline">GitHub</a>
+                            <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-foreground hover:underline">GitHub</a>
                           )}
                         </div>
                       </div>
@@ -166,11 +177,11 @@ export default function ProjectsSectionContentful({
         {/* Call to Action */}
         {showAllProjectsLink && (
           <div className="text-center mt-14">
-            <div className="p-8 rounded-2xl max-w-2xl mx-auto border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950">
-              <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">
+            <div className="mx-auto max-w-2xl rounded-2xl border border-border-subtle bg-surface-elevated/95 p-8 backdrop-blur-sm premium-ring">
+              <h3 className="mb-4 font-display text-2xl font-normal tracking-tight text-foreground md:text-3xl">
                 Tüm Uygulamalarım
               </h3>
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-8 text-lg">
+              <p className="mb-8 text-lg leading-relaxed text-muted-foreground">
                 App Store&apos;da yayınlanan projelerimi keşfedin.
               </p>
               <motion.div
@@ -180,11 +191,11 @@ export default function ProjectsSectionContentful({
               >
                 <Button 
                   size="lg" 
-                  className="px-8 py-3 text-base font-semibold rounded-lg bg-gray-900 text-white hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100 cursor-pointer shadow-sm hover:shadow-md transition-all"
+                  className="cursor-pointer rounded-xl px-8 py-3 text-base font-semibold shadow-md transition-all bg-primary text-primary-foreground hover:bg-primary/90"
                   asChild
                 >
                   <a 
-                    href="https://apps.apple.com/us/developer/sencer-gok/id1777568061"
+                    href={appStoreDeveloperUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center space-x-2"

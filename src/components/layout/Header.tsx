@@ -94,10 +94,10 @@ export default function Header() {
 
   return (
     <motion.header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-white/70 dark:bg-gray-900/70 backdrop-blur supports-[backdrop-filter]:backdrop-blur border-b border-gray-200/60 dark:border-gray-800/60' 
-          : 'bg-transparent'
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background,box-shadow,border-color] duration-300 ${
+        isScrolled
+          ? "bg-background/80 dark:bg-background/85 backdrop-blur-md supports-[backdrop-filter]:backdrop-blur-md border-b border-border-subtle shadow-sm"
+          : "bg-transparent"
       }`}
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -107,14 +107,18 @@ export default function Header() {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <motion.div
-            className="text-xl md:text-2xl font-semibold text-gray-900 dark:text-white cursor-pointer"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            className="text-lg md:text-xl font-medium text-foreground cursor-pointer"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
           >
-            <Link href="/" className="flex items-center space-x-2">
-              <span className="font-sans tracking-tight">
+            <Link href="/" className="flex items-center gap-2 group">
+              <span className="font-display tracking-tight text-xl md:text-2xl">
                 Sencer Gök
               </span>
+              <span
+                className="hidden sm:block h-px w-8 bg-accent-premium/60 group-hover:w-10 transition-all duration-300"
+                aria-hidden
+              />
             </Link>
           </motion.div>
 
@@ -125,7 +129,7 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleNavClick(item.href, e)}
-                className="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer relative group"
+                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer relative group"
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 initial={{ opacity: 0, y: -10 }}
@@ -133,7 +137,7 @@ export default function Header() {
                 transition={{ duration: 0.2, delay: index * 0.05 }}
               >
                 {item.label}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 dark:bg-white transition-all duration-300 group-hover:w-full" />
+                <span className="absolute bottom-0 left-0 w-0 h-px bg-accent-premium transition-all duration-300 group-hover:w-full" />
               </motion.a>
             ))}
             
@@ -147,7 +151,7 @@ export default function Header() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                className="relative cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800"
+                className="relative cursor-pointer hover:bg-muted/80 rounded-full"
               >
                 <AnimatePresence mode="wait">
                   {theme === 'dark' ? (
@@ -158,7 +162,7 @@ export default function Header() {
                       exit={{ rotate: 90, opacity: 0 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <Sun size={18} className="text-yellow-500" />
+                      <Sun size={18} className="text-accent-premium" />
                     </motion.div>
                   ) : (
                     <motion.div
@@ -168,7 +172,7 @@ export default function Header() {
                       exit={{ rotate: -90, opacity: 0 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <Moon size={18} className="text-blue-600" />
+                      <Moon size={18} className="text-muted-foreground" />
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -194,7 +198,7 @@ export default function Header() {
                     exit={{ rotate: 90, opacity: 0 }}
                     transition={{ duration: 0.2 }}
                   >
-                    <Sun size={18} className="text-yellow-500" />
+                    <Sun size={18} className="text-accent-premium" />
                   </motion.div>
                 ) : (
                   <motion.div
@@ -204,7 +208,7 @@ export default function Header() {
                     exit={{ rotate: -90, opacity: 0 }}
                     transition={{ duration: 0.2 }}
                   >
-                    <Moon size={18} className="text-blue-600" />
+                    <Moon size={18} className="text-muted-foreground" />
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -249,7 +253,7 @@ export default function Header() {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            className="md:hidden absolute top-full left-0 right-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur border-t border-gray-200 dark:border-gray-800"
+            className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-md border-t border-border-subtle"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -261,7 +265,7 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={(e) => handleNavClick(item.href, e)}
-                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors py-2 cursor-pointer"
+                  className="block text-sm font-medium text-muted-foreground hover:text-foreground transition-colors py-2 cursor-pointer"
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.3, delay: index * 0.1 }}

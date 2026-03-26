@@ -1,75 +1,64 @@
-import { MetadataRoute } from 'next'
-import { getBlogPosts } from '@/services/blog'
+import type { MetadataRoute } from "next"
+import { getBlogPosts } from "@/services/blog"
+import { siteUrl } from "@/lib/site-config"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://sencergok.com'
-  
-  // Ana sayfalar
   const staticPages: MetadataRoute.Sitemap = [
+    { url: siteUrl, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
+    { url: `${siteUrl}/blog`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${siteUrl}/privacy-policy`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
+    { url: `${siteUrl}/kpssgoprivacypolicy`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.25 },
+    { url: `${siteUrl}/yds-app-gizlilik-politikasi`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.25 },
     {
-      url: baseUrl,
+      url: `${siteUrl}/iki-tarih-arasi-fark-hesaplama`,
       lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
-      url: `${baseUrl}/blog`,
+      url: `${siteUrl}/yas-hesaplama`,
       lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.8,
-    },
-    // Hesaplama araçları
-    {
-      url: `${baseUrl}/iki-tarih-arasi-fark-hesaplama`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.95,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
-      url: `${baseUrl}/yas-hesaplama`,
+      url: `${siteUrl}/kalan-gun-hesaplama`,
       lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.95,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
-      url: `${baseUrl}/kalan-gun-hesaplama`,
+      url: `${siteUrl}/vucut-kitle-indeksi-hesaplama`,
       lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.95,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
-      url: `${baseUrl}/vucut-kitle-indeksi-hesaplama`,
+      url: `${siteUrl}/kdv-hesaplama`,
       lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.95,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
-      url: `${baseUrl}/kdv-hesaplama`,
+      url: `${siteUrl}/faiz-hesaplama`,
       lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/faiz-hesaplama`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.95,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
   ]
 
-  // Blog yazıları
   try {
     const blogPosts = await getBlogPosts()
     const blogPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
-      url: `${baseUrl}/blog/${post.fields.slug}`,
+      url: `${siteUrl}/blog/${post.fields.slug}`,
       lastModified: new Date(post.sys.updatedAt),
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
+      changeFrequency: "monthly" as const,
+      priority: 0.65,
     }))
 
     return [...staticPages, ...blogPages]
   } catch (error) {
-    console.error('Error generating sitemap:', error)
+    console.error("Error generating sitemap:", error)
     return staticPages
   }
-} 
+}

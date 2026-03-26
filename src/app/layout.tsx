@@ -1,69 +1,60 @@
-import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
-import "./globals.css";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import { ThemeProvider } from "@/components/theme-provider";
+import type { Metadata } from "next"
+import { JetBrains_Mono } from "next/font/google"
+import { GeistSans } from "geist/font/sans"
+import { GeistMono } from "geist/font/mono"
+import "./globals.css"
+import Header from "@/components/layout/Header"
+import Footer from "@/components/layout/Footer"
+import { ThemeProvider } from "@/components/theme-provider"
+import { siteConfig, siteUrl } from "@/lib/site-config"
+
+function siteVerification(): Metadata["verification"] | undefined {
+  const verification: NonNullable<Metadata["verification"]> = {}
+  if (process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION) {
+    verification.google = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+  }
+  if (process.env.NEXT_PUBLIC_YANDEX_VERIFICATION) {
+    verification.yandex = process.env.NEXT_PUBLIC_YANDEX_VERIFICATION
+  }
+  return Object.keys(verification).length > 0 ? verification : undefined
+}
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+})
+
+const ogImage = `${siteUrl}/opengraph-image`
+const verificationMeta = siteVerification()
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sencergok.com"),
-  title: "Sencer Gök - Frontend Developer & Mobil Yazılım Geliştirici | React Native & Swift Uzmanı",
-  description: "Sencer Gök - Frontend ve mobil yazılım geliştirme uzmanı. React, React Native, Swift ile 7+ mobil uygulama. Modern web arayüzleri ve mobil çözümler. App Store'da 10K+ kullanıcıya ulaşan projeler.",
-  keywords: [
-    "Sencer Gök",
-    "sencer gök", 
-    "Sencer",
-    "sencer",
-    "frontend developer",
-    "mobil yazılım geliştirici",
-    "mobil yazılım",
-    "frontend geliştirici",
-    "web frontend developer",
-    "ios developer", 
-    "react developer",
-    "react native developer",
-    "swift developer",
-    "mobil uygulama geliştirici",
-    "app store developer",
-    "next.js developer",
-    "typescript developer",
-    "web tasarım",
-    "frontend teknolojileri",
-    "mobil app developer",
-    "ankara frontend developer",
-    "ankara mobil yazılım",
-    "türkiye frontend developer",
-    "türkiye mobil yazılım"
-  ],
-  authors: [
-    { name: "Sencer Gök", url: "https://sencergok.com" },
-    { name: "Sencer", url: "https://sencergok.com" }
-  ],
-  creator: "Sencer Gök",
-  publisher: "Sencer Gök",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${siteConfig.name} — Web & mobil uygulama geliştirici`,
+    template: siteConfig.titleTemplate,
+  },
+  description: siteConfig.defaultDescription,
+  applicationName: `${siteConfig.name} Portfolio`,
+  authors: [{ name: siteConfig.name, url: siteUrl }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
-    locale: "tr_TR",
-    url: "https://sencergok.com",
-    title: "Sencer Gök - Frontend Developer & Mobil Yazılım Geliştirici",
-    description: "Sencer Gök - Frontend ve mobil yazılım uzmanı. React, React Native, Swift ile App Store'da 7+ uygulama, 10K+ kullanıcı. Modern web arayüzleri ve mobil çözümler geliştiren deneyimli developer.",
-    siteName: "Sencer Gök Portfolio",
-    images: [
-      {
-        url: "/globe.svg",
-        width: 1200,
-        height: 630,
-        alt: "Sencer Gök - Frontend Developer & Mobil Yazılım Geliştirici"
-      }
-    ]
+    locale: siteConfig.locale,
+    url: siteUrl,
+    siteName: `${siteConfig.name} Portfolio`,
+    title: `${siteConfig.name} — Web & mobil uygulama geliştirici`,
+    description: siteConfig.defaultDescription,
+    images: [{ url: ogImage, width: 1200, height: 630, alt: siteConfig.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sencer Gök - Frontend Developer & Mobil Yazılım Geliştirici",
-    description: "Frontend ve mobil yazılım uzmanı Sencer Gök. React, React Native, Swift ile App Store'da 7+ uygulama geliştirdi, 10K+ kullanıcıya ulaştı.",
-    creator: "@sencerdev",
-    images: ["/globe.svg"]
+    title: `${siteConfig.name} — Web & mobil uygulama geliştirici`,
+    description: siteConfig.defaultDescription,
+    creator: siteConfig.twitterHandle,
+    images: [ogImage],
   },
   robots: {
     index: true,
@@ -71,163 +62,131 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
     other: {
-      rel: 'apple-touch-icon-precomposed',
-      url: '/apple-touch-icon-precomposed.png',
+      rel: "apple-touch-icon-precomposed",
+      url: "/apple-touch-icon-precomposed.png",
     },
   },
-  alternates: {
-    canonical: 'https://sencergok.com'
-  }
-};
+  alternates: { canonical: siteUrl },
+  ...(verificationMeta ? { verification: verificationMeta } : {}),
+}
 
-// JSON-LD Structured Data
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://sencergok.com/#person",
-      "name": "Sencer Gök",
-      "alternateName": ["Sencer", "sencer gök"],
-      "url": "https://sencergok.com",
-      "image": "https://sencergok.com/sencer-gok-photo.jpg",
-      "sameAs": [
+      "@id": `${siteUrl}/#person`,
+      name: siteConfig.name,
+      alternateName: ["Sencer", "sencer gök"],
+      url: siteUrl,
+      image: ogImage,
+      sameAs: [
         "https://github.com/sencergok",
         "https://www.linkedin.com/in/sencergok",
         "https://x.com/sencerdev",
-        "https://apps.apple.com/us/developer/sencer-gok/id1777568061"
+        siteConfig.appStoreDeveloperUrl,
       ],
-      "jobTitle": "Frontend Developer & Mobil Yazılım Geliştirici",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Freelance"
-      },
-      "alumniOf": {
-        "@type": "Organization",
-        "name": "Gazi Üniversitesi"
-      },
-      "address": {
+      jobTitle: "Web & Mobil Uygulama Geliştirici",
+      worksFor: { "@type": "Organization", name: "Freelance" },
+      alumniOf: { "@type": "Organization", name: "Gazi Üniversitesi" },
+      address: {
         "@type": "PostalAddress",
-        "addressLocality": "Ankara",
-        "addressCountry": "Turkey"
+        addressLocality: "Ankara",
+        addressCountry: "TR",
       },
-      "knowsAbout": [
-        "Frontend Development",
-        "Mobil Yazılım Geliştirme",
-        "React",
-        "React Native", 
-        "Swift",
-        "iOS Development",
-        "Next.js",
-        "TypeScript",
+      knowsAbout: [
         "Web Development",
         "Mobile App Development",
-        "UI/UX Design",
-        "Frontend Technologies"
+        "Next.js",
+        "Java Spring Boot",
+        "SwiftUI",
+        "React",
+        "React Native",
+        "Swift",
+        "iOS Development",
+        "TypeScript",
+        "REST API",
+        "UI Design",
       ],
-      "hasOccupation": {
+      hasOccupation: {
         "@type": "Occupation",
-        "name": "Software Developer",
-        "skills": "Frontend Development, Mobil Yazılım, React, React Native, Swift, iOS Development, Next.js, TypeScript",
-        "occupationLocation": {
-          "@type": "City",
-          "name": "Ankara, Turkey"
-        }
-      }
+        name: "Software Developer",
+        skills:
+          "Next.js, Java Spring Boot, SwiftUI, React, React Native, Web ve mobil uygulama geliştirme, TypeScript, iOS",
+        occupationLocation: { "@type": "City", name: "Ankara, Turkey" },
+      },
     },
     {
       "@type": "WebSite",
-      "@id": "https://sencergok.com/#website",
-      "url": "https://sencergok.com",
-      "name": "Sencer Gök - Frontend Developer & Mobil Yazılım Geliştirici",
-      "alternateName": "Sencer Gök Portfolio",
-      "description": "Sencer Gök - Frontend Developer & Mobil Yazılım Geliştirici. React, React Native, Swift uzmanı. App Store'da 7+ uygulama.",
-      "publisher": {
-        "@id": "https://sencergok.com/#person"
-      },
-      "inLanguage": "tr-TR",
-      "copyrightHolder": {
-        "@id": "https://sencergok.com/#person"
-      },
-      "about": [
-        "Frontend Development",
-        "Mobil Yazılım",
-        "Web Development",
-        "Mobile App Development"
-      ],
-      "potentialAction": [
-        {
-          "@type": "SearchAction",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://sencergok.com/blog?search={search_term_string}"
-          },
-          "query-input": "required name=search_term_string"
-        }
-      ]
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: `${siteConfig.name} — Portfolio`,
+      alternateName: `${siteConfig.name} Portfolio`,
+      description: siteConfig.defaultDescription,
+      inLanguage: "tr-TR",
+      publisher: { "@id": `${siteUrl}/#person` },
+      copyrightHolder: { "@id": `${siteUrl}/#person` },
+      mainEntity: { "@id": `${siteUrl}/#person` },
     },
     {
       "@type": "Blog",
-      "@id": "https://sencergok.com/blog/#blog",
-      "url": "https://sencergok.com/blog",
-      "name": "Sencer Gök Blog",
-      "description": "Frontend ve mobil yazılım geliştirme, React, iOS ve teknoloji hakkında yazılar",
-      "publisher": {
-        "@id": "https://sencergok.com/#person"
-      },
-      "author": {
-        "@id": "https://sencergok.com/#person"
-      },
-      "inLanguage": "tr-TR",
-      "about": [
-        "Frontend Development",
-        "Mobil Yazılım",
-        "Software Development",
-        "React",
-        "iOS Development",
-        "Technology"
-      ]
-    }
-  ]
+      "@id": `${siteUrl}/blog/#blog`,
+      url: `${siteUrl}/blog`,
+      name: `${siteConfig.name} Blog`,
+      description:
+        "Frontend ve mobil yazılım geliştirme, React, iOS ve teknoloji üzerine yazılar",
+      publisher: { "@id": `${siteUrl}/#person` },
+      author: { "@id": `${siteUrl}/#person` },
+      inLanguage: "tr-TR",
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${siteUrl}/#service`,
+      name: `${siteConfig.name} — Yazılım geliştirme`,
+      url: siteUrl,
+      areaServed: { "@type": "Country", name: "Turkey" },
+      provider: { "@id": `${siteUrl}/#person` },
+      serviceType: ["Web geliştirme", "Mobil uygulama geliştirme", "Frontend geliştirme"],
+    },
+  ],
 }
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
-    <html lang="tr" className="scroll-smooth" suppressHydrationWarning>
+    <html
+      lang="tr"
+      className={`scroll-smooth ${GeistSans.variable} ${GeistMono.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
+        <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#1c1917" media="(prefers-color-scheme: dark)" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${GeistSans.variable} ${GeistMono.variable} font-sans antialiased min-h-screen flex flex-col`}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+      <body className="font-sans antialiased min-h-screen flex flex-col">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <Header />
-          <main className="flex-grow">
-          {children}
-          </main>
+          <main className="flex-grow">{children}</main>
           <Footer />
         </ThemeProvider>
       </body>
     </html>
-  );
+  )
 }

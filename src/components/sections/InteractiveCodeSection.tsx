@@ -236,15 +236,26 @@ export default function InteractiveCodeSection() {
   }
 
   return (
-    <section ref={ref} className="py-20 bg-gray-950">
-      <div className="container mx-auto px-4">
+    <section
+      ref={ref}
+      className="relative overflow-hidden bg-[oklch(0.13_0.014_75)] py-24 text-white"
+    >
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-200/35 to-transparent"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute -right-24 top-1/4 h-64 w-64 rounded-full bg-amber-500/10 blur-3xl"
+        aria-hidden
+      />
+      <div className="container relative mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="mono-label text-gray-500 mb-4">KOD DENEYİMİ</div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 tracking-tight">
-            Kullandığım Diller
+          <div className="mono-label mb-4 text-white/45">Kod deneyimi</div>
+          <h2 className="font-display text-3xl font-normal tracking-tight text-white md:text-4xl lg:text-5xl mb-4">
+            Kullandığım diller
           </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
+          <p className="text-white/55 max-w-2xl mx-auto leading-relaxed">
             Bir dil seçin ve kod yazma sürecimi izleyin
           </p>
         </div>

@@ -1,21 +1,26 @@
-import { Suspense } from 'react'
-import { Metadata } from 'next'
-import { getBlogPosts } from '@/services/blog'
-import BlogList from '@/components/sections/BlogList'
+import { Suspense } from "react"
+import type { Metadata } from "next"
+import { getBlogPosts } from "@/services/blog"
+import BlogList from "@/components/sections/BlogList"
+import { siteConfig, siteUrl } from "@/lib/site-config"
 
-// Loading Component
+const blogOg = `${siteUrl}/opengraph-image`
+
 function BlogLoading() {
   return (
-    <section className="py-20">
+    <section className="py-20 bg-surface-muted">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {[...Array(6)].map((_, i) => (
-            <div key={i} className="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
-              <div className="h-48 bg-gray-200 dark:bg-gray-700 animate-pulse"></div>
+            <div
+              key={i}
+              className="rounded-2xl border border-border-subtle bg-surface-elevated overflow-hidden premium-ring"
+            >
+              <div className="h-48 bg-surface-muted animate-pulse" />
               <div className="p-6 space-y-4">
-                <div className="w-full h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
-                <div className="w-3/4 h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
-                <div className="w-1/2 h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
+                <div className="w-full h-4 bg-border-subtle rounded animate-pulse" />
+                <div className="w-3/4 h-4 bg-border-subtle rounded animate-pulse" />
+                <div className="w-1/2 h-4 bg-border-subtle rounded animate-pulse" />
               </div>
             </div>
           ))}
@@ -35,125 +40,49 @@ async function BlogContent() {
     console.error('Error loading blog content:', error)
     
     return (
-      <section className="py-20">
+      <section className="py-20 bg-background">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
-            Blog Yazıları Yükleniyor...
+          <h2 className="text-2xl md:text-3xl font-display font-medium text-foreground mb-4">
+            Blog şu an yüklenemiyor
           </h2>
-          <p className="text-gray-600 dark:text-gray-400 mb-8">
-            Contentful&apos;dan veriler çekilirken bir sorun oluştu. Lütfen daha sonra tekrar deneyin.
+          <p className="text-muted-foreground max-w-md mx-auto leading-relaxed">
+            İçerik kaynağına bağlanırken bir sorun oluştu. Lütfen daha sonra tekrar deneyin.
           </p>
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-8 max-w-md mx-auto shadow-lg">
-            <div className="text-6xl mb-4">📝</div>
-            <p className="text-gray-500 dark:text-gray-400">
-              Blog yazıları yakında gelecek 
-            </p>
-          </div>
         </div>
       </section>
     )
   }
 }
 
-// Metadata for SEO
+const blogTitle = `Blog — ${siteConfig.name} | Frontend, mobil ve iOS yazıları`
+const blogDescription =
+  "Frontend, React, React Native, Swift ve Next.js üzerine deneyimler, notlar ve rehber içerikler."
+
 export const metadata: Metadata = {
-  title: "Blog - Sencer Gök | Frontend ve Mobil Yazılım Geliştirme, React, iOS Teknoloji Yazıları",
-  description: "Sencer Gök'ün frontend ve mobil yazılım geliştirme blog'u. React, React Native, Swift, iOS, Next.js ve modern web teknolojileri hakkında deneyimler, ipuçları ve öğreticiler. Frontend ve mobil uygulama geliştirme rehberleri.",
-  keywords: [
-    "Sencer Gök blog",
-    "sencer gök yazıları", 
-    "Sencer blog",
-    "frontend blog türkçe",
-    "mobil yazılım blog",
-    "frontend geliştirme blog",
-    "react blog türkçe",
-    "ios geliştirme blog",
-    "react native blog",
-    "swift blog türkçe",
-    "frontend developer blog",
-    "mobil yazılım geliştirici blog",
-    "next.js blog",
-    "typescript blog",
-    "mobil uygulama blog",
-    "app store geliştirme",
-    "yazılım geliştirme blog",
-    "teknoloji blog türkçe",
-    "web geliştirme blog",
-    "frontend teknolojileri blog",
-    "sencer gök teknoloji",
-    "sencer gök frontend",
-    "sencer gök mobil yazılım",
-    "turkey developer blog",
-    "ankara developer blog",
-    "frontend blog ankara",
-    "mobil yazılım blog türkçe"
-  ],
-  authors: [
-    { name: "Sencer Gök", url: "https://sencergok.com" },
-    { name: "Sencer", url: "https://sencergok.com/blog" }
-  ],
-  creator: "Sencer Gök",
-  publisher: "Sencer Gök",
-  category: "Technology Blog",
+  title: blogTitle,
+  description: blogDescription,
+  authors: [{ name: siteConfig.name, url: siteUrl }],
   openGraph: {
     type: "website",
-    locale: "tr_TR",
-    url: "https://sencergok.com/blog",
-    title: "Blog - Sencer Gök | Frontend ve Mobil Yazılım Teknoloji Yazıları",
-    description: "Sencer Gök'ün frontend ve mobil yazılım geliştirme, React, iOS ve teknoloji hakkında paylaştığı deneyimler ve öğreticiler. Modern web ve mobil uygulama geliştirme konularında uzman görüşler.",
-    siteName: "Sencer Gök Blog",
-    images: [
-      {
-        url: "/og-sencer-gok-blog.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Sencer Gök Blog - Frontend ve Mobil Yazılım Teknoloji Yazıları"
-      }
-    ]
+    url: `${siteUrl}/blog`,
+    title: blogTitle,
+    description: blogDescription,
+    images: [{ url: blogOg, width: 1200, height: 630, alt: `${siteConfig.name} Blog` }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blog - Sencer Gök | Frontend ve Mobil Yazılım Teknoloji Yazıları", 
-    description: "Sencer Gök'ün React, iOS, frontend ve mobil yazılım geliştirme deneyimlerini paylaştığı blog.",
-    images: ["/og-sencer-gok-blog.jpg"],
-    creator: "@sencerdev",
-    site: "@sencerdev"
+    title: blogTitle,
+    description: blogDescription,
+    images: [blogOg],
+    creator: siteConfig.twitterHandle,
   },
-  robots: {
-    index: true,
-    follow: true,
-    nocache: false,
-    googleBot: {
-      index: true,
-      follow: true,
-      noimageindex: false,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  other: {
-    "blog-author": "Sencer Gök",
-    "blog-topics": "Frontend Development, Mobil Yazılım, React, React Native, Swift, iOS Development, Next.js, TypeScript",
-    "blog-language": "Turkish",
-    "blog-location": "Turkey, Ankara",
-    "content-type": "Technology Blog",
-    "blog-focus": "Frontend ve Mobil Yazılım Geliştirme"
-  },
-  alternates: {
-    canonical: "https://sencergok.com/blog",
-    types: {
-      'application/rss+xml': [
-        { url: 'https://sencergok.com/blog/rss.xml', title: 'Sencer Gök Blog RSS' }
-      ]
-    }
-  }
+  alternates: { canonical: `${siteUrl}/blog` },
 }
 
 // Main Blog Page Component
 export default function BlogPage() {
   return (
-    <main className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <main className="min-h-screen bg-background">
       {/* Blog Hero Section */}
       {/* Blog Posts Section with Suspense */}
       <Suspense fallback={<BlogLoading />}>
@@ -164,5 +93,5 @@ export default function BlogPage() {
 }
 
 // ISR Configuration
-export const revalidate = 30 // Revalidate every 5 minutes
-export const dynamic = 'force-static' 
+export const revalidate = 3600
+export const dynamic = "force-static"
